@@ -1,176 +1,225 @@
-<h1 align="center">Hi 👋, I'm Rajkumar Chourasiya</h1>
-<h3 align="center">AI / LLM Engineer · RAG · Agents · MCP Protocol</h3>
+<h1 align="center">Rajkumar Chourasiya</h1>
+<h3 align="center">I build RAG systems that know when they don't know.</h3>
 
 <p align="center">
-  <a href="https://myportfoliowebsite-rho-tawny.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+  <b>AI / LLM Engineer</b> · Retrieval-Augmented Generation · Tool-Calling Agents · MCP Protocol<br/>
+  📍 Indore, India 🇮🇳 · ☕ powered by chai
+</p>
+
+<p align="center">
+  <a href="https://myportfoliowebsite-rho-tawny.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
   <a href="https://www.linkedin.com/in/rajkumar-chourasiya-06548622a"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="mailto:rajchourasiya2862002@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="mailto:rajchourasiya2862002@gmail.com"><img src="https://img.shields.io/badge/Hire%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=techRraj&label=Profile%20Views&color=0e75b6&style=flat" alt="profile views" />
-  <img src="https://img.shields.io/github/followers/techRraj?label=Followers&style=flat&color=0e75b6" alt="followers" />
-  <img src="https://img.shields.io/badge/Focus-Applied%20AI%20Engineering-blueviolet?style=flat" alt="focus" />
-  <img src="https://img.shields.io/badge/Open%20to-AI%20Engineer%20Roles-success?style=flat" alt="open to work" />
+  <img src="https://img.shields.io/badge/Open%20to-AI%20Engineer%20Roles-success?style=flat-square" />
+  <img src="https://img.shields.io/badge/RAG-Hallucination%200.60%20→%200.00-blueviolet?style=flat-square" />
+  <img src="https://img.shields.io/badge/CI-4%20repos%20green-brightgreen?style=flat-square" />
 </p>
 
 ---
 
-## 🧑‍💻 About Me
+## 🎯 The problem I solve
 
-I build **production AI systems**, not just API wrappers.
+> **Most RAG demos return an answer. Very few can tell you whether that answer is right.**
 
-My work sits at the intersection of **LLM applications and solid backend engineering** — retrieval pipelines with measured accuracy, tool-calling agents with proper validation and retries, and multi-tenant systems with authentication, migrations and role-based access control.
+Companies ship LLM features that hallucinate on out-of-domain questions, leak data across tenants, and silently fail when an upstream provider rate-limits them — and nobody notices until a customer complains.
 
-- 🔭 Currently building: **multi-tenant RAG platforms** and **MCP servers** that plug into VS Code / Copilot
-- 🌱 Currently deepening: **hybrid retrieval, cross-encoder reranking, RAG evaluation & LLMOps**
-- ⚙️ I care about: connection pooling, cost per query, latency budgets, and shipping on free-tier infra
-- 🧠 Background: **B.Tech Computer Science** · full-stack (MERN) + Android/Java before moving into AI
-- 📍 Based in **Indore, Madhya Pradesh, India** 🇮🇳
-- ☕ Powered by chai and a stubborn debugging habit
-- 💬 Ask me about **RAG, pgvector, MCP, FastAPI, tool-calling agents, or React**
+**I build the layer that catches those failures before your users do:**
+
+- 📊 **Measured retrieval** — every RAG system I ship has an eval harness with Recall@k, hallucination rate and LLM-as-judge faithfulness, plus a reproducible seed script
+- 🔒 **Tenant isolation that's tested** — department-scoped retrieval with a regression test proving User A can never read Department B's documents
+- 🛡️ **Grounded generation** — explicit refusal instructions + similarity thresholds so the model says *"no relevant information"* instead of guessing
+- 💸 **Cost-aware engineering** — local embeddings, batched ingestion, connection pooling; my flagship RAG server runs on a **512 MB free-tier instance** at **$0 embedding cost**
 
 ---
 
-## 🚀 Featured Projects
+## 🏆 Proof, not claims
+
+Real numbers from my own evaluation harness — reproducible with `python -m evals.seed && python -m evals.run`:
+
+| Metric | Before | After | What changed |
+|---|:---:|:---:|---|
+| **Hallucination rate** (out-of-domain) | 0.60 | **0.00** | Added explicit refusal instruction + similarity threshold |
+| **Recall@5** (answerable queries) | 1.00 | **1.00** | pgvector HNSW, cosine, `top_k=5` |
+| **Faithfulness** (LLM-as-judge, 1–5) | n/a | **5.00** (n=10) | Fixed silent rate-limit failure that produced 0 judgements |
+
+**And the honest part:** these metrics sit at ceiling because the benchmark is small (15 questions, 15 chunks). Spot checks show **Precision@5 ≈ 0.40** — the right document is found, but ranking is imperfect. Next iteration adds Precision@k, MRR, paraphrased questions and cross-encoder reranking.
+
+*I'd rather show you a 0.40 I understand than a 1.00 I can't defend.*
+
+---
+
+## 🚀 Featured Work
 
 ### 🧠 Multi-Department MCP RAG Agent
-**Retrieval-Augmented Generation + Model Context Protocol server — deployed and usable inside VS Code Copilot.**
 
-`Python` `FastMCP` `FastAPI` `PostgreSQL 16` `pgvector` `FastEmbed` `OpenRouter` `JWT` `Docker`
+<p align="center">
+  <img src="./assets/mcp-rag-demo.gif" alt="MCP RAG Agent — uploading a document and querying it from VS Code Copilot" width="100%" />
+</p>
 
-- **Vector search engineered, not just plugged in** — `pgvector` HNSW index (`m=16`, `ef_construction=64`) on half-precision `halfvec` embeddings, with `psycopg_pool` connection pooling and dynamic embedding-dimension validation
-- **Zero-cost embeddings** — local `FastEmbed` (`BAAI/bge-small-en-v1.5`, 384-dim) so the whole system runs on a **512 MB free-tier** instance without OOM
-- **Multi-tenant isolation** — department-scoped document access (HR / Legal / Engineering / Sales / Medical), JWT auth + bcrypt, role-based visibility
-- **MCP-native** — exposes tools, resources and prompts over stdio; query your knowledge base directly from Copilot Chat via `@ai-tutor-rag`
-- **Non-blocking ingestion** — sentence-aware chunking with overlap + FastAPI `BackgroundTasks`
-- **Built-in evaluation suite** — Recall@k, hallucination rate on out-of-domain questions, and LLM-as-judge faithfulness scoring
+**Problem:** Teams want their internal docs searchable from inside the IDE, but each department must only see its own documents.
 
-🔗 [Live Demo](https://mcp-rag-agent-xr9h.onrender.com/) · 📂 [Source](https://github.com/techRraj/mcpServerForTuterAiAgent) · 📄 Apache-2.0
+**What I built:** A RAG system exposed as a **Model Context Protocol server** — query your knowledge base directly from VS Code Copilot Chat via `@ai-tutor-rag`, with department-scoped isolation enforced at the retrieval layer.
+
+`Python` `FastMCP` `FastAPI` `PostgreSQL 16` `pgvector` `FastEmbed` `JWT` `Docker`
+
+**Engineering highlights**
+- `pgvector` **HNSW** index (`m=16`, `ef_construction=64`) on half-precision `halfvec` columns
+- `psycopg_pool` connection pooling; embedding dimension validated against `pg_attribute.atttypmod`, **fails fast** instead of dropping data
+- Local **FastEmbed** (`BAAI/bge-small-en-v1.5`, 384-dim) → zero embedding API cost, fits 512 MB RAM
+- Sentence-aware chunking with overlap + non-blocking ingestion via `BackgroundTasks`
+- Provider-agnostic LLM layer — swap Groq / OpenRouter / Ollama with one env var
+
+**Bugs my eval harness caught** (the part I'm proudest of)
+1. A `-4` offset on `atttypmod` made `halfvec(384)` read as `380` → **silently dropped the embeddings table on every init**
+2. Missing refusal instruction → model answered 3/5 out-of-domain questions from memory
+3. Unhandled daily rate limit → `faithfulness = 0.00, n = 0` that *looked* like a score but meant zero judgements ran
+
+🔗 [**Live Demo**](https://mcp-rag-agent-xr9h.onrender.com/) · [**Source**](https://github.com/techRraj/mcpServerForTuterAiAgent) · ![CI](https://github.com/techRraj/mcpServerForTuterAiAgent/actions/workflows/ci.yml/badge.svg) · Apache-2.0
 
 ---
 
 ### 🏢 HR AI Management System
-**Full-stack enterprise HRMS with an AI assistant, resume screening and payroll automation.**
 
-`FastAPI` `SQLAlchemy 2.0` `Alembic` `Pinecone` `sentence-transformers` `React 18` `TypeScript` `Tailwind` `TanStack Query` `Zustand` `Docker` `pytest`
+<p align="center">
+  <img src="./assets/hrms-demo.gif" alt="HR AI System — resume screening and RAG policy assistant" width="100%" />
+</p>
 
-- **AI resume screening** — parses PDF/DOCX resumes and ranks candidates against job descriptions using semantic + keyword matching, with a graceful offline fallback
-- **RAG policy assistant** — natural-language answers over company policy, backed by Pinecone vector search
-- **Real HR workflows** — leave request → approval → auto-decremented balance (with refund on cancellation), attendance grids, payroll generation + emailed payslips
-- **Enterprise-grade access control** — 4 roles (Admin / HR / Manager / Employee) gated on both API routes and UI, plus an audit log of every sensitive action
-- **Production structure** — layered architecture (`api / services / models / schemas / ai / utils`), Alembic migrations, Pydantic validation, pytest suite, Dockerfile + docker-compose
-- **Reporting** — formatted Excel export of any table, live dashboard KPIs
+**Problem:** HR teams drown in resume screening and repeat the same policy answers all day.
 
-🔗 [Live Demo](https://hrmsai-mocha.vercel.app/) · 📂 [Source](https://github.com/techRraj/hraiBackendd) · 📄 MIT
+**What I built:** A full enterprise HRMS where AI does the reading — semantic resume ranking against job descriptions, and a RAG assistant that answers policy questions with citations.
 
----
+`FastAPI` `SQLAlchemy 2.0` `Alembic` `Pinecone` `sentence-transformers` `React 18` `TypeScript` `Tailwind` `TanStack Query` `Docker` `pytest`
 
-### 🤖 Lead-Capture AI Agent (Real Estate)
-**A tool-calling conversational agent that qualifies visitors and writes structured leads straight into the owner's Google Sheet.**
+**Engineering highlights**
+- **4-role RBAC** (Admin / HR / Manager / Employee) gated on both API routes and UI, with an audit log of every sensitive action
+- Real workflows: leave request → approval → auto-decremented balance (with refund on cancellation), attendance grids, payroll + emailed payslips
+- PDF/DOCX resume parsing with **graceful offline fallback** when no API key is configured
+- Layered architecture (`api / services / models / schemas / ai / utils`), Alembic migrations, Dockerfile + compose, pytest suite
 
-`Node.js` `Express` `OpenRouter (Qwen 2.5 72B)` `Zod` `Google Sheets API` `React` `Vite`
-
-- **Real function calling** — three JSON-schema tools (`get_current_time`, `save_lead_to_sheet`, `calculate`) with `tool_choice: auto` and a two-pass completion loop
-- **Validated end to end** — Zod schemas on both incoming requests and LLM-generated tool arguments
-- **Resilient by design** — exponential-backoff retries on 429/503, session TTL management, response caching, granular upstream error mapping
-- **Deployment-aware auth** — universal Google service-account loader (file path / JSON env var / Render secret file) with auto-refreshing tokens
-- **Hinglish-first UX** — language-aware system prompts built for Indian users 🇮🇳
-- Hardened with CORS allowlist, graceful shutdown and cold-start self-ping
-
-🔗 [Live Demo](https://ai-agent-ui-fawn.vercel.app/) · 📂 [Backend](https://github.com/techRraj/ai_agent_backend) · 🎨 [Frontend](https://github.com/techRraj/ai_agent_ui)
+🔗 [**Live Demo**](https://hrmsai-mocha.vercel.app/) · [**Source**](https://github.com/techRraj/hraiBackendd) · ![CI](https://github.com/techRraj/hraiBackendd/actions/workflows/ci.yml/badge.svg) · MIT
 
 ---
 
-## 🧩 Other Things I've Shipped
+### 🤖 Lead-Capture AI Agent
 
-| Project | What it is | Stack | Live |
-|---|---|---|---|
-| **Gym Management** | Full MERN app — members, plans, registration flow | MongoDB · Express · React · Node | [Demo](https://gym-managment-gules.vercel.app) |
-| **INRFlow** | Fintech UI prototype — wallet, buy/sell, commission tracking | React · Vite | [Demo](https://inr-flow-payment.vercel.app) |
-| **Stock Screener & Alerts** | Real-time NSE screener with broker API + WebSocket alerts | Fyers API · technicalindicators · node-cron · Socket.IO | [Source](https://github.com/techRraj/tradingAgentServer) |
-| **Resume Builder** | Split frontend/backend resume generation tool | React · Node · Express | [Source](https://github.com/techRraj/ResumeBuilderFRONTEND) |
-| **Doctor Appointment** | Booking system for patients & doctors | MERN | [Source](https://github.com/techRraj/Doctor-appointment) |
+<p align="center">
+  <img src="./assets/agent-demo.gif" alt="AI agent qualifying a visitor and saving the lead to Google Sheets" width="100%" />
+</p>
+
+**Problem:** Website visitors leave without enquiring because forms are friction. Owners lose leads they never knew existed.
+
+**What I built:** A Hinglish-first conversational agent that qualifies visitors one question at a time and writes structured leads straight into the owner's Google Sheet — with auto-priority scoring.
+
+`Node.js` `Express` `OpenRouter (Qwen 2.5 72B)` `Zod` `Google Sheets API` `React` `Vite` `Vitest`
+
+**Engineering highlights**
+- **Real function calling** — 3 JSON-schema tools with `tool_choice: auto` and a two-pass completion loop
+- **Correct multi-turn tool messages** — `role: "tool"` preserved, `content: null` assistant messages with `tool_calls` never dropped (the #1 OpenAI API footgun)
+- Zod validation on both requests *and* LLM-generated tool arguments
+- `mathjs` for calculations instead of `eval()` — never execute model output
+- Exponential-backoff retries, session TTL, response caching, CORS allowlist, Helmet, rate limiting
+- ~65% token cost reduction via 300-token reply cap + 10-message history window
+
+🔗 [**Live Demo**](https://ai-agent-ui-fawn.vercel.app/) · [**Backend**](https://github.com/techRraj/ai_agent_backend) · [**Frontend**](https://github.com/techRraj/ai_agent_ui) · ![CI](https://github.com/techRraj/ai_agent_backend/actions/workflows/ci.yml/badge.svg)
+
+---
+
+## 💼 Why hire me
+
+**1. I measure what I build.**
+I don't ship a RAG pipeline without an eval harness. Building mine surfaced a destructive data-loss bug, a grounding gap and a silent evaluation failure — all invisible by reading the code. That habit is the difference between "it works on my machine" and "it works in production."
+
+**2. I read the source, not just the docs.**
+I know why `pgvector` stores dimension directly in `atttypmod` (no `VARHDRSZ` offset), why `content: null` tool-call messages must survive history filtering, and why reasoning models return empty content when `max_tokens` is too small. These aren't tutorial facts — they're things I hit and fixed.
+
+**3. I ship under real constraints.**
+512 MB RAM. Free-tier rate limits. Zero embedding budget. I optimise for those instead of throwing a bigger instance at the problem.
+
+**4. I'm honest about limitations.**
+My published benchmarks come with a limitations section. I'll tell you when a metric is at ceiling because the test is easy — not because the system is perfect.
+
+**5. I already own the full stack around the AI.**
+FastAPI + Postgres + Alembic + RBAC + Docker + CI on the backend; React + TypeScript + TanStack Query on the frontend. You don't need a second engineer to make my AI feature usable.
+
+**6. I move fast on feedback.**
+Point at a gap and it gets closed — often the same day. My commit history shows it.
 
 ---
 
 ## 🛠️ Tech Stack
 
-**AI / LLM Engineering**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI%20SDK-412991?style=flat-square&logo=openai&logoColor=white)
-![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=flat-square)
-![pgvector](https://img.shields.io/badge/pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![MCP](https://img.shields.io/badge/MCP-FastMCP-blueviolet?style=flat-square)
-![RAG](https://img.shields.io/badge/RAG-Evaluation-orange?style=flat-square)
-![LangChain](https://img.shields.io/badge/OpenRouter-6E56CF?style=flat-square)
+**AI / LLM**
+`Python` `FastMCP` `RAG` `pgvector` `Pinecone` `FastEmbed` `sentence-transformers` `HNSW` `tool calling` `LLM-as-judge eval` `OpenRouter` `Groq` `Ollama`
 
 **Backend & Data**
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy%202.0-D71F00?style=flat-square)
-![Alembic](https://img.shields.io/badge/Alembic-6BA81E?style=flat-square)
-![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
+`FastAPI` `SQLAlchemy 2.0` `Alembic` `PostgreSQL` `psycopg_pool` `Node.js` `Express` `Zod` `Pydantic` `JWT` `bcrypt` `MongoDB`
 
 **Frontend**
+`React 18` `TypeScript` `Vite` `Tailwind` `TanStack Query` `Zustand`
 
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-
-**Tooling & Infra**
-
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
+**Infra & Quality**
+`Docker` `GitHub Actions` `pytest` `Vitest` `Render` `Vercel` `Neon`
 
 ---
 
-## 📊 GitHub Activity
+## 🧩 Also shipped
+
+| Project | What it is | Live |
+|---|---|---|
+| **Gym Management** | Full MERN app — members, plans, registration | [Demo](https://gym-managment-gules.vercel.app) |
+| **INRFlow** | Fintech UI prototype — wallet, buy/sell, commissions | [Demo](https://inr-flow-payment.vercel.app) |
+| **Stock Screener** | Real-time NSE screener, Fyers API + WebSocket alerts | [Source](https://github.com/techRraj/tradingAgentServer) |
+| **Resume Builder** | Split frontend/backend resume generator | [Source](https://github.com/techRraj/ResumeBuilderFRONTEND) |
+| **Doctor Appointment** | Patient–doctor booking system | [Source](https://github.com/techRraj/Doctor-appointment) |
+
+---
+
+## 📊 Activity
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=techRraj&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" alt="GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=techRraj&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages" />
+  <img height="160" src="https://github-readme-stats.vercel.app/api?username=techRraj&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
+  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=techRraj&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=techRraj&theme=tokyonight&hide_border=true" alt="GitHub streak" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=techRraj&theme=tokyo-night&hide_border=true&area=true" alt="Contribution graph" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=techRraj&theme=tokyonight&hide_border=true" />
 </p>
 
 ---
 
-## 🎯 What I'm Working Toward
+## 🌱 Currently going deeper on
 
-- [ ] Hybrid retrieval (BM25 + dense with RRF fusion) and cross-encoder reranking
-- [ ] Published RAG benchmarks with live retrieval + LLM-as-judge scoring
-- [ ] LLM observability — token cost, latency and tool-success tracing
-- [ ] CI pipelines for evaluation and test suites
-- [ ] Streaming (SSE) responses in my chat interfaces
-- [ ] A generative content pipeline for multilingual animated video 🎬
+- Hybrid retrieval (BM25 + dense with RRF fusion) and cross-encoder reranking
+- Precision@k / MRR benchmarks with paraphrased, cross-domain-confusable questions
+- LLM observability — token cost, latency and tool-success tracing
+- Streaming (SSE) responses in chat interfaces
+- A multilingual generative video pipeline 🎬
 
 ---
 
-## 📫 Let's Connect
+## 🙋 A bit about me
 
-I'm **open to AI / LLM Engineer roles** and interesting collaborations.
+B.Tech CS. Started in Android/Java, moved to MERN, then fell into AI because I wanted to build things that *reason* — not just CRUD.
 
-- 💼 [LinkedIn](https://www.linkedin.com/in/rajkumar-chourasiya-06548622a)
-- 🌐 [Portfolio](https://myportfoliowebsite-rho-tawny.vercel.app/)
-- 📧 rajchourasiya2862002@gmail.com
+I debug stubbornly. I once spent an evening chasing a `faithfulness = 0.00` score through five wrong hypotheses before finding it was a provider's daily quota, not my code. I wrote down all seven bugs I found that day, because the wrong turns taught me more than the fix.
+
+I write code comments in Hindi when I'm thinking out loud, and English when it ships. 😄
+
+---
+
+## 📫 Let's talk
+
+**I'm actively looking for AI / LLM Engineer roles** — full-time, remote or Indore/Bangalore/Pune.
+
+If you're building something with retrieval, agents, or MCP and need someone who'll measure it properly:
+
+<p align="center">
+  <a href="mailto:rajchourasiya2862002@gmail.com?subject=AI%20Engineer%20Role"><img src="https://img.shields.io/badge/📧%20Email%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://www.linkedin.com/in/rajkumar-chourasiya-06548622a"><img src="https://img.shields.io/badge/💼%20Connect%20on%20LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="https://myportfoliowebsite-rho-tawny.vercel.app/"><img src="https://img.shields.io/badge/🌐%20See%20My%20Work-000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+</p>
 
 <p align="center"><i>"Turning caffeine into production systems ☕ → 🚀"</i></p>
